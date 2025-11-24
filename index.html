@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | あーろん</title>
+    <!-- FontAwesome CDN for icons (要件2: 外部画像不使用、アイコンで代用) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJdZ4w8g9lDqA9Z0J24P03B423m/W3S90Yj4nU0c2oA+7j9J/R12w8i2oB5Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* 技術的な要件 1: CSSは <style> タグ内に埋め込む */
+        /* 技術的な要件 3: レスポンシブデザイン & 4: 配色 (モノトーンのスタイリッシュなデザイン) */
+        
+        :root {
+            --color-primary: #1a1a1a;    /* 濃い黒/メインカラー */
+            --color-secondary: #4a4a4a;  /* アクセントグレー */
+            --color-text: #1a1a1a;       /* テキスト色 */
+            --color-text-light: #666666; /* 薄いテキスト色 */
+            --color-background: #ffffff;
+            --color-section-bg: #f7f7f7; /* セクションの背景 */
+            --color-highlight: #007bff;  /* ポイントの強調色 (モノトーンに映える青) */
+            --color-shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        /* リセットと基本スタイル */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            line-height: 1.7;
+            color: var(--color-text);
+            background-color: var(--color-background);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primary);
+        }
+
+        section {
+            padding: 60px 0;
+            margin-bottom: 0;
+            transition: background-color 0.3s ease;
+        }
+        
+        /* 1. ヘッダー */
+        header {
+            background-color: var(--color-primary);
+            color: #ffffff;
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px var(--color-shadow);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #ffffff;
+            font-size: 1.8em;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        /* 2. 自己紹介セクション */
+        #profile {
+            background-color: var(--color-background);
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        /* 画像の代用 (要件2: CSSの色付きボックス) */
+        .avatar-box {
+            width: 140px;
+            height: 140px;
+            background-color: var(--color-secondary);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid var(--color-primary);
+        }
+
+        .avatar-box i {
+            font-size: 4.5em;
+            color: #ffffff;
+        }
+
+        #profile h2 {
+            font-size: 2.8em;
+            margin-bottom: 5px;
+            color: var(--color-primary);
+        }
+
+        #profile p {
+            font-size: 1.2em;
+            color: var(--color-secondary);
+            font-weight: 500;
+        }
+
+        /* 3. ガクチカセクション */
+        #gaku-chika {
+            background-color: var(--color-section-bg);
+        }
+
+        #gaku-chika h2 {
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .gaku-chika-card {
+            background-color: #ffffff;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px var(--color-shadow);
+            border: 1px solid #e0e0e0;
+        }
+
+        .gaku-chika-item {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .gaku-chika-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .gaku-chika-item h3 {
+            font-size: 1.4em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            color: var(--color-highlight); /* モノトーンの中で青を強調に使う */
+        }
+
+        .gaku-chika-item h3 i {
+            margin-right: 12px;
+            color: var(--color-primary);
+            font-size: 1.6em;
+            width: 30px;
+        }
+
+        .key-point {
+            font-weight: 700;
+            color: var(--color-highlight);
+            background-color: #e6f0ff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            white-space: nowrap; /* 強調部分が途中で改行しないように */
+        }
+        
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #eeeeee; /* モノトーンのアクセント */
+            border-radius: 8px;
+            border-left: 5px solid var(--color-highlight);
+        }
+        
+        .result-box strong {
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* 4. フッター */
+        footer {
+            background-color: var(--color-primary);
+            color: #bbbbbb;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.85em;
+        }
+
+        /* レスポンシブ調整 (モバイル向け最適化) */
+        @media (max-width: 767px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+            
+            section {
+                padding: 40px 0;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+
+            #profile h2 {
+                font-size: 2.2em;
+            }
+
+            #profile p {
+                font-size: 1.1em;
+            }
+            
+            .avatar-box {
+                width: 110px;
+                height: 110px;
+            }
+
+            .avatar-box i {
+                font-size: 4em;
+            }
+            
+            #gaku-chika h2 {
+                font-size: 2em;
+                margin-bottom: 30px;
+            }
+            
+            .gaku-chika-card {
+                padding: 20px;
+            }
+            
+            .gaku-chika-item h3 {
+                font-size: 1.25em;
+            }
+            
+            .gaku-chika-item h3 i {
+                font-size: 1.5em;
+            }
+            
+            .result-box {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ヘッダー -->
+    <header>
+        <div class="container">
+            <h1>My Portfolio</h1>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. 自己紹介 -->
+        <section id="profile">
+            <div class="container">
+                <div class="avatar-box">
+                    <!-- 画像の代用として技術アイコンを使用 -->
+                    <i class="fas fa-terminal"></i>
+                </div>
+                <h2>あーろん (Aaron)</h2>
+                <p><strong>日本大学 理工学部</strong></p>
+                <p style="color: var(--color-text-light); font-size: 1em; margin-top: 10px;">
+                    システム開発と問題解決プロセスに情熱を持つ情報系学生です。
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. 学生時代に力を入れたこと（ガクチカ） -->
+        <section id="gaku-chika">
+            <div class="container">
+                <h2>学生時代に力を入れたこと - PROJECT EXECUTION</h2>
+
+                <div class="gaku-chika-card">
+                    <div class="gaku-chika-item">
+                        <h3><i class="fas fa-bullseye"></i> 問題の発見と分析</h3>
+                        <p>アルバイト先の寿司屋で、お客様からの「<span class="key-point">ガリの味がおかしい</span>」というクレームをきっかけに、衛生管理の仕組み化に着手しました。</p>
+                        <p style="margin-top: 8px;">原因は、ガリの鮮度管理の曖昧さと、古いガリと新しいガリの混入にあると特定。</p>
+                    </div>
+
+                    <div class="gaku-chika-item">
+                        <h3><i class="fas fa-sitemap"></i> 実行可能なルールの設計と導入</h3>
+                        <p>再発防止のため、具体的なアクションプランとして「<span class="key-point">ガリは3日以内に交換する</span>」という新ルールを設定し、ホール従業員全員をプロジェクトに巻き込みました。</p>
+                    </div>
+
+                    <div class="gaku-chika-item">
+                        <h3><i class="fas fa-clipboard-check"></i> 定着化のための仕組み構築（デジタル的思考）</h3>
+                        <p>ルールの定着を実現するため、次の視認性の高いツールを考案・作成しました。</p>
+                        <ul style="list-style: none; padding-left: 20px; margin-top: 10px;">
+                            <li style="margin-bottom: 5px;"><i class="fas fa-angle-right" style="color: var(--color-highlight); margin-right: 8px;"></i> 「交換日と経過日数が一目でわかるチェックシート」の設計。</li>
+                            <li><i class="fas fa-angle-right" style="color: var(--color-highlight); margin-right: 8px;"></i> 誰でも即座に理解できる<span class="key-point">視覚的な仕組み</span>を構築。</li>
+                        </ul>
+                    </div>
+
+                    <div class="result-box">
+                        <strong>成果と習得スキル</strong>
+                        <p>従業員全員への定着に成功し、結果としてガリに関するクレームを<span class="key-point">ゼロ</span>にできました。</p>
+                        <p style="margin-top: 5px; font-size: 0.95em;">この経験から、<span class="key-point">問題の本質を捉え</span>、関係者を巻き込みながら<span class="key-point">実効性のある仕組みを構築・実行する力</span>を身につけました。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. フッター -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 My Portfolio. Designed by Aaron.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
