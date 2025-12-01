@@ -3,22 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio | あーろん</title>
-    <!-- FontAwesome CDN for icons (要件2: 外部画像不使用、アイコンで代用) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJdZ4w8g9lDqA9Z0J24P03B423m/W3S90Yj4nU0c2oA+7j9J/R12w8i2oB5Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>My Portfolio | あーろん (Fun & Pop)</title>
+    <!-- FontAwesome CDN for icons (外部画像不使用、アイコンで代用) --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJdZ4w8g9lDqA9Z0J24P03B423m/W3S90Yj4nU0c2oA+7j9J/R12w8i2oB5Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
         /* 技術的な要件 1: CSSは <style> タグ内に埋め込む */
-        /* 技術的な要件 3: レスポンシブデザイン & 4: 配色 (モノトーンのスタイリッシュなデザイン) */
+        /* 技術的な要件 3: レスポンシブデザイン */
+        /* 技術的な要件 4: 配色 (ミントグリーン/ティール系 + ポップな遊び心) */
         
         :root {
-            --color-primary: #1a1a1a;    /* 濃い黒/メインカラー */
-            --color-secondary: #4a4a4a;  /* アクセントグレー */
-            --color-text: #1a1a1a;       /* テキスト色 */
+            --color-primary: #333333;    /* テキストの引き締め色 */
+            --color-text: #333333;       /* テキスト色 */
             --color-text-light: #666666; /* 薄いテキスト色 */
             --color-background: #ffffff;
-            --color-section-bg: #f7f7f7; /* セクションの背景 */
-            --color-highlight: #007bff;  /* ポイントの強調色 (モノトーンに映える青) */
-            --color-shadow: rgba(0, 0, 0, 0.15);
+            --color-section-bg: #f0fff0; /* セクションの背景 (ごく薄いミント) */
+            
+            /* メインカラー */
+            --color-header-bg: #20b2aa; /* Light Sea Green - メインカラー */
+            --color-header-text: #ffffff; 
+            --color-accent-main: #7fffd4; /* Aquamarine - 明るいアクセント */
+            --color-highlight-bg: #e0fff0; /* マーカーの背景色 (ごく薄いミント) */
+            --color-highlight-text: #333333; /* マーカー内のテキスト色 */
+            --color-decoration: #40e0d0; /* Turquoise - 装飾用 */
+            --color-icon-bg-light: #afeeee; 
+
+            /* パピヨン風装飾用カラー (遊び心アクセント) */
+            --color-dog-accent: #f8b195; /* 可愛らしいオレンジ系のアクセント */
+            --color-dog-bg: #f6e6d7; /* 薄いベージュ系の背景 */
+
+            /* 遊び心のあるシャドウ定義 */
+            --color-shadow: rgba(32, 178, 170, 0.3); /* ティールベースの影 */
+            --color-shadow-pop: rgba(248, 177, 149, 0.8); /* ポップなオレンジの影 */
         }
 
         /* リセットと基本スタイル */
@@ -49,218 +63,303 @@
         section {
             padding: 60px 0;
             margin-bottom: 0;
-            transition: background-color 0.3s ease;
+            background-color: var(--color-section-bg);
+            border-bottom: 5px solid var(--color-decoration);
         }
         
         /* 1. ヘッダー */
         header {
-            background-color: var(--color-primary);
-            color: #ffffff;
+            background-color: var(--color-header-bg);
+            color: var(--color-header-text);
             padding: 18px 0;
             position: sticky;
             top: 0;
             z-index: 1000;
             box-shadow: 0 4px 12px var(--color-shadow);
-        }
-
-        header .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            
+            border-top: 8px solid var(--color-accent-main);
+            border-bottom: 3px solid var(--color-accent-main);
+            background-image: linear-gradient(rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 100%);
         }
 
         header h1 {
-            color: #ffffff;
+            color: var(--color-header-text);
             font-size: 1.8em;
             letter-spacing: 2px;
             font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            
+            display: flex; 
+            align-items: center;
+            justify-content: center;
         }
+
+        /* 【遊び心：ヘッダーアイコンのキラキラアニメーション】 */
+        @keyframes sparkle {
+            0% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+            50% { transform: scale(1.1) rotate(5deg); opacity: 1; color: #fff;}
+            100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+        }
+        header h1 .decor-icon {
+            font-size: 0.8em; /* 少し大きく */
+            color: var(--color-accent-main);
+            margin: 0 15px; /* マージンを広げて目立たせる */
+            text-shadow: none;
+            /* アニメーション適用 */
+            animation: sparkle 1.5s infinite alternate; 
+        }
+        /* -- ヘッダー遊び心終わり -- */
+
 
         /* 2. 自己紹介セクション */
         #profile {
             background-color: var(--color-background);
             text-align: center;
             padding: 80px 0 60px;
+            position: relative;
         }
 
-        /* 画像の代用 (要件2: CSSの色付きボックス) */
+        /* アバターボックス (パピヨン風グラデーション) */
         .avatar-box {
-            width: 140px;
-            height: 140px;
-            background-color: var(--color-secondary);
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(160deg, var(--color-dog-bg) 0%, var(--color-dog-accent) 100%); 
             border-radius: 50%;
-            margin: 0 auto 20px;
+            margin: 0 auto 25px;
             display: flex;
             justify-content: center;
             align-items: center;
-            border: 4px solid var(--color-primary);
+            border: 6px solid var(--color-accent-main);
+            box-shadow: 0 0 0 6px #fff, 0 10px 30px var(--color-shadow);
+            transition: transform 0.3s cubic-bezier(.17,.67,.83,.67); /* 弾むようなトランジション */
+            position: relative; 
+            overflow: hidden; 
         }
 
-        .avatar-box i {
-            font-size: 4.5em;
-            color: #ffffff;
+        .avatar-box:hover {
+            transform: scale(1.1) rotate(5deg); /* ホバーで大きく、斜めに */
         }
+
+        .avatar-box i.main-icon { 
+            font-size: 5em;
+            color: var(--color-header-bg); /* メインアイコンの色をティールに戻す */
+            text-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2; 
+        }
+
+        /* パピヨン風装飾アイコン */
+        .avatar-box .dog-deco-icon {
+            position: absolute;
+            font-size: 1.5em;
+            color: rgba(32, 178, 170, 0.3); /* ティールを半透明にして馴染ませる */
+            opacity: 0.7;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            z-index: 1; 
+        }
+        .avatar-box .dog-deco-icon:nth-child(1) { top: 15px; left: 20px; transform: rotate(-20deg); }
+        .avatar-box .dog-deco-icon:nth-child(2) { bottom: 10px; right: 25px; transform: rotate(30deg); font-size: 1.3em;}
+        .avatar-box .dog-deco-icon:nth-child(3) { top: 60px; right: 10px; transform: rotate(10deg); font-size: 1.8em; } 
+        .avatar-box:hover .dog-deco-icon {
+            transform: scale(1.3) rotate(360deg); /* ホバーで回転 */
+            opacity: 1;
+            color: var(--color-header-text);
+        }
+        /* -- プロフィール遊び心終わり -- */
 
         #profile h2 {
-            font-size: 2.8em;
+            font-size: 3em;
             margin-bottom: 5px;
             color: var(--color-primary);
         }
 
         #profile p {
-            font-size: 1.2em;
-            color: var(--color-secondary);
-            font-weight: 500;
+            font-size: 1.3em;
+            color: var(--color-dog-accent); /* 所属をオレンジで強調 */
+            font-weight: 700;
         }
 
-        /* 3. ガクチカセクション */
-        #gaku-chika {
-            background-color: var(--color-section-bg);
-        }
-
-        #gaku-chika h2 {
+        /* 共通セクションスタイル */
+        .section-title {
             text-align: center;
-            font-size: 2.2em;
-            margin-bottom: 50px;
-            text-transform: uppercase;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
         }
 
-        .gaku-chika-card {
+        .decoration-line {
+            width: 100px;
+            height: 3px;
+            background-color: var(--color-header-bg);
+            margin: 0 auto 30px;
+        }
+
+        /* 【遊び心：コンテンツカードのポップなスタイルとホバー】 */
+        .content-card {
             background-color: #ffffff;
             padding: 35px;
-            border-radius: 10px;
-            box-shadow: 0 8px 20px var(--color-shadow);
-            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            /* ポップな影: 下にオレンジ色の太い影を追加 */
+            box-shadow: 
+                0 4px 0 0 var(--color-dog-accent), 
+                0 10px 30px var(--color-shadow);
+            /* 点線ボーダーに変更 */
+            border: 3px dashed var(--color-decoration); 
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .gaku-chika-item {
-            margin-bottom: 30px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #e0e0e0;
+        .content-card:hover {
+            transform: translateY(-5px); /* 少し浮き上がらせる */
+            /* ホバー時に影の色を変えて、より目立たせる */
+            box-shadow: 
+                0 6px 0 0 var(--color-header-bg), /* ティール系を上にする */
+                0 15px 40px var(--color-shadow-pop); /* オレンジを広げる */
         }
-        .gaku-chika-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
+        /* -- カード遊び心終わり -- */
 
-        .gaku-chika-item h3 {
+
+        .item-header {
             font-size: 1.4em;
             margin-bottom: 12px;
             display: flex;
             align-items: center;
-            color: var(--color-highlight); /* モノトーンの中で青を強調に使う */
+            color: var(--color-primary); /* H3はメインカラーに戻す */
         }
 
-        .gaku-chika-item h3 i {
+        .item-header i {
             margin-right: 12px;
-            color: var(--color-primary);
+            color: var(--color-dog-accent); /* アイコンをオレンジに */
             font-size: 1.6em;
             width: 30px;
+            transform: rotate(-10deg); /* 少し傾けて遊び心 */
         }
-
+        
+        /* マーカー色の変更 */
         .key-point {
             font-weight: 700;
-            color: var(--color-highlight);
-            background-color: #e6f0ff;
+            color: var(--color-highlight-text); 
+            background-color: var(--color-highlight-bg);
             padding: 2px 6px;
-            border-radius: 3px;
-            white-space: nowrap; /* 強調部分が途中で改行しないように */
+            border-radius: 6px;
+            white-space: nowrap;
         }
         
         .result-box {
             margin-top: 30px;
             padding: 20px;
-            background-color: #eeeeee; /* モノトーンのアクセント */
-            border-radius: 8px;
-            border-left: 5px solid var(--color-highlight);
+            background-color: var(--color-icon-bg-light); 
+            border-radius: 12px;
+            border: 2px dashed var(--color-header-bg); /* 点線にして遊び心 */
         }
         
-        .result-box strong {
-            color: var(--color-primary);
-            display: block;
-            margin-bottom: 5px;
+        /* 3. ガクチカセクション固有スタイル */
+        .project-item {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px dotted var(--color-dog-accent); /* オレンジの点線で区切り */
+        }
+        .project-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        /* マップセクション固有スタイル */
+        .map-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; 
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--color-shadow);
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
         }
 
-        /* 4. フッター */
+
+        /* 5. フッター */
         footer {
-            background-color: var(--color-primary);
-            color: #bbbbbb;
+            background-color: var(--color-header-bg);
+            color: #ffffff;
             text-align: center;
             padding: 20px 0;
             font-size: 0.85em;
+            box-shadow: 0 -4px 12px var(--color-shadow);
         }
+
+        footer a {
+            color: var(--color-accent-main); 
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        footer a:hover {
+            color: #ffffff; 
+            text-decoration: underline;
+        }
+        footer p + p { 
+            margin-top: 5px;
+        }
+
 
         /* レスポンシブ調整 (モバイル向け最適化) */
         @media (max-width: 767px) {
-            header h1 {
-                font-size: 1.5em;
-            }
-            
-            section {
-                padding: 40px 0;
-            }
-            
-            .container {
-                padding: 0 15px;
-            }
+            header h1 { font-size: 1.5em; }
+            header h1 .decor-icon { font-size: 0.7em; margin: 0 5px; } 
 
-            #profile h2 {
-                font-size: 2.2em;
-            }
-
-            #profile p {
-                font-size: 1.1em;
-            }
+            section { padding: 40px 0; }
+            .container { padding: 0 15px; }
+            #profile h2 { font-size: 2.2em; }
+            #profile p { font-size: 1.1em; }
             
             .avatar-box {
-                width: 110px;
-                height: 110px;
+                width: 120px;
+                height: 120px;
+                margin-bottom: 20px;
             }
-
-            .avatar-box i {
-                font-size: 4em;
-            }
+            .avatar-box i.main-icon { font-size: 4em; }
+            .avatar-box .dog-deco-icon { font-size: 1em; } 
             
-            #gaku-chika h2 {
-                font-size: 2em;
-                margin-bottom: 30px;
+            .section-title { font-size: 2em; margin-bottom: 10px; }
+            .content-card { padding: 20px; }
+            /* モバイルではシャドウをシンプルに */
+            .content-card {
+                box-shadow: 0 5px 15px var(--color-shadow);
             }
-            
-            .gaku-chika-card {
-                padding: 20px;
+            .content-card:hover {
+                 transform: translateY(-3px);
+                 box-shadow: 0 8px 15px var(--color-shadow);
             }
-            
-            .gaku-chika-item h3 {
-                font-size: 1.25em;
-            }
-            
-            .gaku-chika-item h3 i {
-                font-size: 1.5em;
-            }
-            
-            .result-box {
-                padding: 15px;
-            }
+            .item-header { font-size: 1.25em; }
+            .decoration-line { margin-bottom: 20px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. ヘッダー -->
-    <header>
+    <!-- 1. ヘッダー --><header>
         <div class="container">
-            <h1>My Portfolio</h1>
+            <h1>
+                <!-- 装飾アイコンにアニメーション適用 --><i class="fas fa-gem decor-icon"></i>
+                My Portfolio
+                <i class="fas fa-gem decor-icon"></i>
+            </h1>
         </div>
     </header>
 
     <main>
-        <!-- 2. 自己紹介 -->
-        <section id="profile">
+        <!-- 2. 自己紹介 --><section id="profile">
             <div class="container">
-                <div class="avatar-box">
-                    <!-- 画像の代用として技術アイコンを使用 -->
-                    <i class="fas fa-terminal"></i>
+                <!-- アバターボックスにホバーアニメーション適用 --><div class="avatar-box">
+                    <!-- パピヨン風装飾アイコン --><i class="fas fa-paw dog-deco-icon"></i> <!-- 足跡 --><i class="fas fa-bone dog-deco-icon"></i> <!-- 骨 --><i class="fas fa-paw dog-deco-icon"></i> <!-- 足跡 --><!-- 情報系のパソコンアイコン --><i class="fas fa-laptop-code main-icon"></i>
                 </div>
                 <h2>あーろん (Aaron)</h2>
                 <p><strong>日本大学 理工学部</strong></p>
@@ -270,29 +369,27 @@
             </div>
         </section>
 
-        <!-- 3. 学生時代に力を入れたこと（ガクチカ） -->
-        <section id="gaku-chika">
+        <!-- 3. 学生時代に力を入れたこと（ガクチカ） --><section id="gaku-chika">
             <div class="container">
-                <h2>学生時代に力を入れたこと - PROJECT EXECUTION</h2>
-
-                <div class="gaku-chika-card">
-                    <div class="gaku-chika-item">
-                        <h3><i class="fas fa-bullseye"></i> 問題の発見と分析</h3>
+                <h2 class="section-title">学生時代に力を入れたこと - PROJECT EXECUTION</h2>
+                <div class="decoration-line"></div> <!-- シンプルな装飾線 --><div class="content-card">
+                    <div class="project-item">
+                        <h3 class="item-header"><i class="fas fa-heart"></i> 問題の発見と分析</h3>
                         <p>アルバイト先の寿司屋で、お客様からの「<span class="key-point">ガリの味がおかしい</span>」というクレームをきっかけに、衛生管理の仕組み化に着手しました。</p>
                         <p style="margin-top: 8px;">原因は、ガリの鮮度管理の曖昧さと、古いガリと新しいガリの混入にあると特定。</p>
                     </div>
 
-                    <div class="gaku-chika-item">
-                        <h3><i class="fas fa-sitemap"></i> 実行可能なルールの設計と導入</h3>
+                    <div class="project-item">
+                        <h3 class="item-header"><i class="fas fa-lightbulb"></i> 実行可能なルールの設計と導入</h3>
                         <p>再発防止のため、具体的なアクションプランとして「<span class="key-point">ガリは3日以内に交換する</span>」という新ルールを設定し、ホール従業員全員をプロジェクトに巻き込みました。</p>
                     </div>
 
-                    <div class="gaku-chika-item">
-                        <h3><i class="fas fa-clipboard-check"></i> 定着化のための仕組み構築（デジタル的思考）</h3>
+                    <div class="project-item">
+                        <h3 class="item-header"><i class="fas fa-check-circle"></i> 定着化のための仕組み構築（デジタル的思考）</h3>
                         <p>ルールの定着を実現するため、次の視認性の高いツールを考案・作成しました。</p>
                         <ul style="list-style: none; padding-left: 20px; margin-top: 10px;">
-                            <li style="margin-bottom: 5px;"><i class="fas fa-angle-right" style="color: var(--color-highlight); margin-right: 8px;"></i> 「交換日と経過日数が一目でわかるチェックシート」の設計。</li>
-                            <li><i class="fas fa-angle-right" style="color: var(--color-highlight); margin-right: 8px;"></i> 誰でも即座に理解できる<span class="key-point">視覚的な仕組み</span>を構築。</li>
+                            <li style="margin-bottom: 5px;"><i class="fas fa-angle-right" style="color: var(--color-header-bg); margin-right: 8px;"></i> 「交換日と経過日数が一目でわかるチェックシート」の設計。</li>
+                            <li><i class="fas fa-angle-right" style="color: var(--color-header-bg); margin-right: 8px;"></i> 誰でも即座に理解できる<span class="key-point">視覚的な仕組み</span>を構築。</li>
                         </ul>
                     </div>
 
@@ -304,12 +401,39 @@
                 </div>
             </div>
         </section>
+        
+        <!-- 4. アクセス/マップ --><section id="map">
+            <div class="container">
+                <h2 class="section-title">アクセス / キャンパス情報</h2>
+                <div class="decoration-line"></div> <!-- シンプルな装飾線 --><div class="content-card">
+                    <p style="margin-bottom: 20px; text-align: center;">
+                        所属する日本大学 理工学部 船橋キャンパスの場所です。
+                    </p>
+                    <div class="map-container">
+                        <iframe
+                            src="https://maps.google.com/maps?q=%E6%97%A5%E6%9C%AC%E5%A4%A7%E5%AD%A6%20%E7%90%86%E5%B7%A5%E5%AD%A6%E9%83%A8%20%E8%88%B9%E6%A9%8B%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%91%E3%82%B9&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                            width="100%"
+                            height="450"
+                            style="border:0; border-radius: 10px;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- 4. フッター -->
-    <footer>
+    <!-- 5. フッター --><footer>
         <div class="container">
-            <p>&copy; 2024 My Portfolio. Designed by Aaron.</p>
+            <p>&copy; 2024 My Portfolio. Simple and Clean.</p>
+            <p>
+                <a href="https://www.cst.nihon-u.ac.jp/" target="_blank" rel="noopener noreferrer">
+                    日本大学 理工学部 公式サイト
+                    <i class="fas fa-external-link-alt" style="margin-left: 5px; font-size: 0.8em;"></i>
+                </a>
+            </p>
         </div>
     </footer>
 
